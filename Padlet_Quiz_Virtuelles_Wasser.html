@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz: Virtuelles Wasser</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2fbff;
+    margin: 0;
+    padding: 20px;
+}
+.container {
+    max-width: 700px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+h1 {
+    text-align: center;
+}
+button {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+    background-color: #2d89ef;
+    color: white;
+}
+button:hover {
+    background-color: #1b5fad;
+}
+#feedback {
+    margin-top: 10px;
+    font-weight: bold;
+}
+#nextBtn {
+    background-color: #28a745;
+    display: none;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>💧 Virtuelles Wasser Quiz 💧</h1>
+<div id="quiz"></div>
+<div id="feedback"></div>
+<button id="nextBtn" onclick="nextQuestion()">Nächste Frage ➡️</button>
+</div>
+
+<script>
+const questions = [
+{
+question: "Was ist virtuelles Wasser?",
+answers: [
+"Wasser in Flaschen",
+"Wasser, das wir direkt trinken",
+"Wasser, das bei der Herstellung von Produkten verbraucht wird",
+"Regenwasser"
+],
+correct: 2
+},
+{
+question: "Wie viel virtuelles Wasser steckt in einer Jeans und einem T-Shirt?",
+answers: ["1.400 Liter","14.000 Liter","140 Liter","400.000 Liter"],
+correct: 1
+},
+{
+question: "Warum sind spanische Erdbeeren im Winter problematisch?",
+answers: [
+"Sie sind kleiner",
+"Sie brauchen künstliche Bewässerung",
+"Sie wachsen im Schnee",
+"Sie sind billiger"
+],
+correct: 1
+},
+{
+question: "Wie viel Wasser braucht 1 kg Reis?",
+answers: ["300–500 Liter","1.000 Liter","3.000–5.000 Liter","10.000 Liter"],
+correct: 2
+},
+{
+question: "Welche Maßnahme spart virtuelles Wasser?",
+answers: [
+"Mehr Fleisch essen",
+"Regional und saisonal einkaufen",
+"Kleidung wegwerfen",
+"Obst aus Übersee kaufen"
+],
+correct: 1
+}
+];
+
+let current = 0;
+let score = 0;
+
+function loadQuestion() {
+document.getElementById("feedback").innerHTML = "";
+document.getElementById("nextBtn").style.display = "none";
+
+let q = questions[current];
+let html = "<h3>" + q.question + "</h3>";
+
+q.answers.forEach((a, i) => {
+html += "<button onclick='checkAnswer(" + i + ")'>" + a + "</button>";
+});
+
+document.getElementById("quiz").innerHTML = html;
+}
+
+function checkAnswer(index) {
+if (index === questions[current].correct) {
+document.getElementById("feedback").innerHTML = "✅ Richtig!";
+score++;
+} else {
+document.getElementById("feedback").innerHTML = "❌ Falsch! Richtige Antwort: " + questions[current].answers[questions[current].correct];
+}
+document.getElementById("nextBtn").style.display = "block";
+}
+
+function nextQuestion() {
+current++;
+if (current < questions.length) {
+loadQuestion();
+} else {
+document.querySelector(".container").innerHTML =
+"<h2>🎉 Geschafft! 🎉</h2><p>Du hast " + score + " von " + questions.length + " Fragen richtig beantwortet.</p>";
+}
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
